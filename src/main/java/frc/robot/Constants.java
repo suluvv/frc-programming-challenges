@@ -16,4 +16,13 @@ public final class Constants {
   public static class OperatorConstants {
     public static final int kDriverControllerPort = 0;
   }
+  
+  public static class MotorConstants {
+    public static final int kMotorPwmPort = 0;      // which PWM port the motor controller is plugged into
+    public static final double kForwardSpeed = 0.5; // 50% power forward
+    public static final double kReverseSpeed = -0.5; // 50% power reverse
+    public static final double kMaxSpeed = 0.8;     // safety limit: never go above 80%
+  }
+
+  
 }
