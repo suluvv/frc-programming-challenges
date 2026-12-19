@@ -48,9 +48,9 @@ public class RobotContainer {
     new Trigger(m_exampleSubsystem::exampleCondition)
         .onTrue(new ExampleCommand(m_exampleSubsystem));
 
-    // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
-    // cancelling on release.
-    m_driverController.b().whileTrue(m_exampleSubsystem.exampleMethodCommand());
+    // Y: go to 5 rotations. B: go back to 0. onTrue = runs until it reaches the target.
+    m_driverController.y().onTrue(m_motor.goToPositionCommand(5.0));
+    m_driverController.b().onTrue(m_motor.goToPositionCommand(0.0));
 
     // Hold A: motor runs forward. Release: command is cancelled, finallyDo stops the motor.
     m_driverController.a().whileTrue(m_motor.forwardCommand());

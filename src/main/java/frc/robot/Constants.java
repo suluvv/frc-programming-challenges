@@ -22,6 +22,16 @@ public final class Constants {
     public static final double kForwardSpeed = 0.5; // 50% power forward
     public static final double kReverseSpeed = -0.5; // 50% power reverse
     public static final double kMaxSpeed = 0.8;     // safety limit: never go above 80%
+  
+    public static final int kEncoderChannelA = 0;    // encoder wires on DIO 0 and 1
+    public static final int kEncoderChannelB = 1;
+    public static final double kEncoderCPR = 2048;   // encoder counts per rotation
+    public static final double kGearing = 10.0;      // 10:1 gearbox (sim)
+    public static final double kSimMOI = 0.005;      // how heavy the mechanism feels (sim)
+    public static final double kP = 0.5;             // PID gains
+    public static final double kI = 0.0;
+    public static final double kD = 0.0;
+    public static final double kPositionTolerance = 0.05; // "close enough" = within 0.05 rotations
   }
 
   
