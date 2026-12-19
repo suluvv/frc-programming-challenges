@@ -1,18 +1,18 @@
 package frc.robot.subsystems;
 
 import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.wpilibj.motorcontrol.PWMSparkMax;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import frc.robot.Constants.MotorConstants;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.system.plant.DCMotor;
 import edu.wpi.first.math.system.plant.LinearSystemId;
 import edu.wpi.first.wpilibj.Encoder;
 import edu.wpi.first.wpilibj.RobotController;
+import edu.wpi.first.wpilibj.motorcontrol.PWMSparkMax;
 import edu.wpi.first.wpilibj.simulation.DCMotorSim;
 import edu.wpi.first.wpilibj.simulation.EncoderSim;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import frc.robot.Constants.MotorConstants;
 
 public class MotorSubsystem extends SubsystemBase {
   private final PWMSparkMax m_motor = new PWMSparkMax(MotorConstants.kMotorPwmPort);
@@ -41,8 +41,14 @@ public class MotorSubsystem extends SubsystemBase {
     setDefaultCommand(stopCommand());
   }
 
-  /** Sets the motor speed, clamped to the safe limit. */
+  /** Sets the motor speed, clamped to the safe limit, and blocked past the soft limits. */
   public void setSpeed(double speed) {
+    double position = getPosition();
+    // Soft limits: don't drive further past an end. Moving back toward the safe range is allowed.
+    if ((position >= MotorConstants.kMaxPosition && speed > 0)
+        || (position <= MotorConstants.kMinPosition && speed < 0)) {
+      speed = 0;
+    }
     m_motor.set(MathUtil.clamp(speed, -MotorConstants.kMaxSpeed, MotorConstants.kMaxSpeed));
   }
 

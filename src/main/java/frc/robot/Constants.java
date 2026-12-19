@@ -32,6 +32,9 @@ public final class Constants {
     public static final double kI = 0.0;
     public static final double kD = 0.0;
     public static final double kPositionTolerance = 0.05; // "close enough" = within 0.05 rotations
+  
+    public static final double kMinPosition = -0.5; // soft limits, in rotations
+    public static final double kMaxPosition = 10.0;
   }
 
   
