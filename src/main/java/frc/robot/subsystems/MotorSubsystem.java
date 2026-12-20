@@ -14,7 +14,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.MotorConstants;
 
-public class MotorSubsystem extends SubsystemBase {
+public class MotorSubsystem extends SubsystemBase implements AutoCloseable {
   private final PWMSparkMax m_motor = new PWMSparkMax(MotorConstants.kMotorPwmPort);
 
   private final Encoder m_encoder =
@@ -106,5 +106,12 @@ public class MotorSubsystem extends SubsystemBase {
     m_motorSim.setInputVoltage(m_motor.get() * RobotController.getBatteryVoltage()); // speed -> volts
     m_motorSim.update(0.020);                                                       // advance physics 20 ms
     m_encoderSim.setDistance(m_motorSim.getAngularPositionRotations());             // feed encoder
+  }
+
+  /** Frees the hardware ports (used by unit tests). */
+  @Override
+  public void close() {
+    m_motor.close();
+    m_encoder.close();
   }
 }
